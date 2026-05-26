@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Project EmpowerHER is a youth-led initiative equipping young African women with financial literacy, digital skills, and mentorship to achieve economic independence.">
+<title>Project EmpowerHER | Transforming Financial Dreams into Reality</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  /* LIGHT MODE (default) */
+  --bg: #FFFFFF;
+  --bg-alt: #FAFAFA;
+  --bg-accent: #C8197C;
+  --bg-dark: #0F0F0F;
+  --text: #1A1A1A;
+  --text-muted: #555555;
+  --text-dim: #888888;
+  --pink: #C8197C;
+  --pink-text: #C8197C;
+  --line: #1A1A1A;
+  --line-soft: rgba(26, 26, 26, 0.12);
+  --on-pink: #FFFFFF;
+  --on-dark: #F2F2F2;
+  --on-dark-dim: #C8C8C8;
+  --shadow: 0 1px 0 rgba(0,0,0,0.04);
+
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg: #0F0F0F;
+  --bg-alt: #1A1A1A;
+  --bg-accent: #C8197C;
+  --bg-dark: #050505;
+  --text: #F2F2F2;
+  --text-muted: #C8C8C8;
+  --text-dim: #888888;
+  --pink: #FF4FA8;
+  --pink-text: #FF4FA8;
+  --line: #F2F2F2;
+  --line-soft: rgba(242, 242, 242, 0.15);
+  --on-pink: #FFFFFF;
+  --on-dark: #F2F2F2;
+  --on-dark-dim: #C8C8C8;
+}
+
+/* === RESET === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+/* === LAYOUT === */
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+@media (max-width: 720px) { .wrap { padding: 0 20px; } }
+
+section { padding: 80px 0; transition: background 0.3s ease; }
+section.subtle { background: var(--bg-alt); }
+section.dark { background: var(--bg-dark); color: var(--on-dark); }
+section.pink { background: var(--bg-accent); color: var(--on-pink); }
+@media (max-width: 720px) { section { padding: 56px 0; } }
+
+/* === NAV === */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1.5px solid var(--line);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+  gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+[data-theme="dark"] .brand-logo.show-pink { display: none; }
+.brand-logo.show-white { display: none; }
+[data-theme="dark"] .brand-logo.show-white { display: block; }
+.brand-text { font-weight: 600; font-size: 14px; letter-spacing: 0.2px; white-space: nowrap; }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.nav-links a { color: var(--text); transition: color 0.2s; }
+.nav-links a:hover { color: var(--pink-text); }
+
+.nav-right { display: flex; align-items: center; gap: 12px; }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.1s;
+}
+.theme-toggle:hover { transform: translateY(-1px); }
+.theme-toggle svg { width: 14px; height: 14px; }
+.theme-toggle .toggle-sun { display: none; }
+.theme-toggle .toggle-moon { display: inline-block; }
+[data-theme="dark"] .theme-toggle .toggle-sun { display: inline-block; }
+[data-theme="dark"] .theme-toggle .toggle-moon { display: none; }
+.toggle-label-light { display: inline; }
+.toggle-label-dark { display: none; }
+[data-theme="dark"] .toggle-label-light { display: none; }
+[data-theme="dark"] .toggle-label-dark { display: inline; }
+
+.nav-cta {
+  background: var(--pink);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+.nav-cta:hover { background: var(--text); transform: translateY(-1px); }
+[data-theme="dark"] .nav-cta:hover { background: var(--on-dark); color: var(--bg); }
+
+@media (max-width: 880px) {
+  .nav-links { display: none; }
+}
+@media (max-width: 520px) {
+  .nav-inner { padding: 14px 20px; gap: 10px; }
+  .brand-text { display: none; }
+  .nav-cta { padding: 9px 14px; font-size: 12px; }
+  .theme-toggle { padding: 9px 12px; font-size: 11px; }
+}
+
+/* === EYEBROW === */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--pink-text);
+  margin-bottom: 20px;
+}
+.eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1.5px;
+  background: var(--pink-text);
+}
+section.dark .eyebrow,
+section.pink .eyebrow { color: var(--on-pink); }
+section.dark .eyebrow::before,
+section.pink .eyebrow::before { background: var(--on-pink); }
+
+/* === HEADINGS === */
+.h1 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -2px;
+  margin-bottom: 28px;
+  color: var(--text);
+}
+.h1 em { font-style: italic; color: var(--pink-text); font-weight: 500; }
+
+.h2 {
+  font-family: var(--serif);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+.h2 em { font-style: italic; color: var(--pink-text); font-weight: 500; }
+section.dark .h2, section.pink .h2 { color: var(--on-pink); }
+section.dark .h2 em { color: var(--pink-text); }
+section.pink .h2 em { color: var(--on-pink); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+
+.lede {
+  font-size: clamp(15px, 1.4vw, 17px);
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 620px;
+  margin-bottom: 36px;
+}
+section.dark .lede, section.pink .lede { color: var(--on-dark-dim); }
+section.pink .lede { color: rgba(255,255,255,0.95); }
+
+/* === HERO === */
+.hero {
+  padding: 56px 0 80px;
+  position: relative;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: end;
+}
+.hero-sub {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 440px;
+  margin-bottom: 32px;
+}
+.hero-ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--pink); color: #FFFFFF; }
+.btn-primary:hover { background: var(--text); transform: translateY(-2px); }
+[data-theme="dark"] .btn-primary:hover { background: var(--on-dark); color: var(--bg); }
+
+.btn-dark { background: var(--text); color: var(--bg); }
+.btn-dark:hover { background: var(--pink); color: #FFFFFF; transform: translateY(-2px); }
+
+.btn-light { background: #FFFFFF; color: var(--pink); }
+.btn-light:hover { background: var(--text); color: #FFFFFF; transform: translateY(-2px); }
+[data-theme="dark"] .btn-light { background: var(--on-dark); color: var(--bg); }
+[data-theme="dark"] .btn-light:hover { background: var(--pink); color: var(--bg); }
+
+.btn-outline-light { background: transparent; color: #FFFFFF; border: 2px solid #FFFFFF; }
+.btn-outline-light:hover { background: #FFFFFF; color: var(--pink); transform: translateY(-2px); }
+
+.tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--pink-text);
+  display: inline-block;
+}
+
+.hero-photo {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: var(--bg-alt);
+}
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--line);
+  pointer-events: none;
+}
+
+@media (max-width: 880px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero-photo { aspect-ratio: 3/4; max-height: 480px; }
+}
+
+/* === TICKER === */
+.ticker {
+  background: var(--text);
+  color: var(--bg);
+  padding: 16px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 13px;
+  letter-spacing: 2.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.ticker-track {
+  display: inline-flex;
+  animation: scroll 30s linear infinite;
+}
+.ticker span { padding: 0 20px; }
+.ticker .dot { color: var(--pink); }
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* === MISSION === */
+.mission-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.tag {
+  background: var(--text);
+  color: var(--bg);
+  padding: 7px 14px;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* === PILLARS === */
+.pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 2px solid var(--line);
+  margin-top: 16px;
+}
+.pillar {
+  padding: 36px 28px 36px 0;
+  border-bottom: 2px solid var(--line);
+  transition: background 0.2s;
+}
+.pillar:nth-child(odd) {
+  border-right: 2px solid var(--line);
+  padding-right: 32px;
+  padding-left: 0;
+}
+.pillar:nth-child(even) { padding-left: 32px; }
+.pillar-num {
+  font-family: var(--serif);
+  font-size: 56px;
+  font-weight: 500;
+  color: var(--pink-text);
+  line-height: 1;
+  margin-bottom: 18px;
+}
+.pillar-title {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  line-height: 1.2;
+  color: var(--text);
+}
+.pillar-body {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+@media (max-width: 720px) {
+  .pillars { grid-template-columns: 1fr; }
+  .pillar, .pillar:nth-child(odd), .pillar:nth-child(even) {
+    padding: 28px 0;
+    border-right: none !important;
+  }
+  .pillar-num { font-size: 44px; }
+}
+
+/* === STATS === */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 2px solid var(--line);
+  margin-top: 16px;
+}
+.stat {
+  padding: 40px 24px;
+  border-bottom: 2px solid var(--line);
+}
+.stat:nth-child(odd) {
+  border-right: 2px solid var(--line);
+  padding-right: 32px;
+  padding-left: 0;
+}
+.stat:nth-child(even) { padding-left: 32px; }
+.stat-num {
+  font-family: var(--serif);
+  font-size: clamp(56px, 8vw, 88px);
+  font-weight: 500;
+  line-height: 0.9;
+  color: var(--text);
+  margin-bottom: 16px;
+  letter-spacing: -3px;
+}
+.stat-num em { font-style: normal; color: var(--pink-text); }
+.stat-label {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 260px;
+}
+.stats-note {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(15px, 1.4vw, 18px);
+  margin-top: 36px;
+  color: var(--pink-text);
+  padding-left: 18px;
+  border-left: 3px solid var(--pink-text);
+  max-width: 580px;
+  line-height: 1.5;
+}
+@media (max-width: 720px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .stat, .stat:nth-child(odd), .stat:nth-child(even) {
+    padding: 32px 0;
+    border-right: none !important;
+  }
+}
+
+/* === PARTNERS === */
+.partners-line {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 1.45;
+  max-width: 760px;
+  font-weight: 400;
+  color: var(--text);
+}
+.partners-line strong {
+  font-weight: 500;
+  color: var(--pink-text);
+  font-style: italic;
+}
+
+/* === STORY === */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+.story-photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-alt);
+}
+.story-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.story-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--line);
+  pointer-events: none;
+}
+.story-hero { aspect-ratio: 4/5; }
+.story-sub { display: grid; grid-template-rows: 1fr 1fr; gap: 16px; }
+.story-side { aspect-ratio: 4/3; }
+.caption {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+@media (max-width: 720px) {
+  .story-grid { grid-template-columns: 1fr; }
+  .story-sub { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+}
+
+/* === STORY: BROCHURE SUBSECTION === */
+.story-brochures {
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 2px solid var(--line);
+}
+.story-subhead {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  margin-bottom: 28px;
+  color: var(--text);
+}
+.brochure-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.brochure-photo { aspect-ratio: 3/4; }
+@media (max-width: 720px) {
+  .brochure-grid { grid-template-columns: 1fr; }
+  .story-brochures { margin-top: 48px; padding-top: 36px; }
+}
+
+/* === COMMUNITY ENGAGEMENT === */
+.community-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.community-feature { aspect-ratio: 4/3; }
+.community-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.community-tile {
+  aspect-ratio: 4/3;
+  /* Subtle CSS treatment to lift low-res photos */
+  filter: contrast(1.04) saturate(1.05);
+}
+.community-tile img {
+  /* Crisper image rendering for low-res photos */
+  image-rendering: -webkit-optimize-contrast;
+}
+@media (max-width: 720px) {
+  .community-top { grid-template-columns: 1fr; }
+  .community-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* === PEACE BLOCK === */
+.peace-block {
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 2px solid var(--line);
+}
+.peace-intro {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 580px;
+  margin-bottom: 28px;
+}
+.peace-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.peace-photo { aspect-ratio: 4/3; }
+@media (max-width: 720px) {
+  .peace-grid { grid-template-columns: 1fr; }
+  .peace-block { margin-top: 48px; padding-top: 36px; }
+}
+
+/* === TESTIMONIALS === */
+.testimonials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 2px solid var(--line);
+  margin-top: 16px;
+}
+.testimonial {
+  padding: 32px 28px 32px 0;
+  border-bottom: 2px solid var(--line);
+}
+.testimonial:nth-child(odd) {
+  border-right: 2px solid var(--line);
+  padding-right: 32px;
+  padding-left: 0;
+}
+.testimonial:nth-child(even) { padding-left: 32px; }
+.quote-mark {
+  font-family: var(--serif);
+  font-size: 56px;
+  color: var(--pink-text);
+  line-height: 0.5;
+  margin-bottom: 20px;
+  height: 16px;
+}
+.quote-body {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.quote-attr {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--text);
+}
+.quote-meta {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+@media (max-width: 720px) {
+  .testimonials { grid-template-columns: 1fr; }
+  .testimonial, .testimonial:nth-child(odd), .testimonial:nth-child(even) {
+    padding: 28px 0;
+    border-right: none !important;
+  }
+}
+
+/* === CONTACT === */
+.contact-inner { text-align: center; }
+.contact-h2 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 500;
+  line-height: 1;
+  margin-bottom: 28px;
+  letter-spacing: -2px;
+  color: var(--on-pink);
+}
+.contact-email {
+  display: inline-block;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-style: italic;
+  color: var(--on-pink);
+  margin-bottom: 32px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+  word-break: break-word;
+  transition: opacity 0.2s;
+}
+.contact-email:hover { opacity: 0.8; }
+.contact-sub {
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 580px;
+  margin: 0 auto 36px;
+  color: rgba(255,255,255,0.95);
+}
+.contact-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* === ABOUT === */
+.about-section { padding: 96px 0 64px; }
+.values-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 2px solid var(--line);
+  margin-top: 16px;
+}
+.value {
+  padding: 30px 28px 30px 0;
+  border-bottom: 2px solid var(--line);
+}
+.value:nth-child(odd) {
+  border-right: 2px solid var(--line);
+  padding-right: 32px;
+  padding-left: 0;
+}
+.value:nth-child(even) { padding-left: 32px; }
+.value-num {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--pink-text);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.value-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.value-body {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+@media (max-width: 720px) {
+  .values-list { grid-template-columns: 1fr; }
+  .value, .value:nth-child(odd), .value:nth-child(even) {
+    padding: 26px 0;
+    border-right: none !important;
+  }
+}
+
+/* === FOUNDER === */
+.founder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 48px;
+  align-items: start;
+  margin-top: 24px;
+}
+.founder-photo {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--bg-alt);
+}
+.founder-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.founder-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--line);
+  pointer-events: none;
+}
+.founder-name {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--text);
+}
+.founder-role {
+  font-size: 12px;
+  color: var(--pink-text);
+  letter-spacing: 3px;
+  margin: 10px 0 28px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.founder-bio {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text);
+}
+.founder-bio p { margin-bottom: 18px; }
+.pullquote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(17px, 1.8vw, 21px);
+  line-height: 1.4;
+  color: var(--pink-text);
+  border-left: 3px solid var(--pink-text);
+  padding-left: 20px;
+  margin-top: 8px;
+}
+@media (max-width: 880px) {
+  .founder-grid { grid-template-columns: 1fr; gap: 32px; }
+  .founder-photo { max-width: 400px; }
+}
+
+/* === FOOTER === */
+.footer {
+  background: var(--bg-dark);
+  color: rgba(242, 242, 242, 0.7);
+  padding: 56px 0 24px;
+  font-size: 13px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 36px;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 32px;
+}
+.footer h4 {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--pink);
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.footer-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.footer-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.footer-logo img { width: 100%; height: 100%; object-fit: cover; }
+.footer-brand-name { color: #F2F2F2; font-weight: 600; font-size: 14px; }
+.footer-desc { line-height: 1.6; max-width: 280px; }
+.footer-list { display: flex; flex-direction: column; gap: 10px; }
+.footer-list a, .footer-list span { color: #F2F2F2; transition: color 0.2s; }
+.footer-list a:hover { color: var(--pink); }
+.footer-bottom {
+  border-top: 1px solid rgba(242, 242, 242, 0.12);
+  padding-top: 18px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 720px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; padding: 0 20px; }
+  .footer-bottom { padding: 18px 20px 0; }
+}
+
+/* === ENTRANCE ANIMATIONS === */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .hero h1.reveal { transition-delay: 0.1s; }
+  .hero .hero-sub.reveal { transition-delay: 0.2s; }
+  .hero .hero-ctas.reveal { transition-delay: 0.3s; }
+  .hero .tagline.reveal { transition-delay: 0.4s; }
+  .hero .hero-photo.reveal { transition-delay: 0.2s; }
+}
+
+/* === ACCESSIBILITY === */
+:focus-visible {
+  outline: 2px solid var(--pink-text);
+  outline-offset: 3px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav class="nav" aria-label="Main">
+  <div class="nav-inner">
+    <a href="#top" class="brand" aria-label="Project EmpowerHER home">
+      <div class="brand-logo show-pink">
+        <img src="assets/logo-pink.png" alt="Project EmpowerHER">
+      </div>
+      <div class="brand-logo show-white">
+        <img src="assets/logo-white.png" alt="Project EmpowerHER">
+      </div>
+      <span class="brand-text">Project EmpowerHER</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#pillars">Programs</a>
+      <a href="#story">Story</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+        <svg class="toggle-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="toggle-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <span class="toggle-label-light">Dark</span>
+        <span class="toggle-label-dark">Light</span>
+      </button>
+      <a class="nav-cta" href="mailto:projectempowerher.org@gmail.com?subject=I%20want%20to%20get%20involved">Get involved →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow reveal">Established 2023 · Abuja, Nigeria</div>
+    <div class="hero-grid">
+      <div>
+        <h1 class="h1 reveal">When women<br>know <em>money,</em><br>they change<br>the world.</h1>
+        <p class="hero-sub reveal">A youth-led initiative equipping young African women with financial literacy, digital skills, and mentorship to achieve economic independence.</p>
+        <div class="hero-ctas reveal">
+          <a class="btn btn-primary" href="#pillars">Our programs →</a>
+          <a class="btn btn-dark" href="mailto:projectempowerher.org@gmail.com?subject=I%20want%20to%20get%20involved">Get involved</a>
+        </div>
+        <span class="tagline reveal">— Transforming financial dreams into reality</span>
+      </div>
+      <div class="hero-photo reveal">
+        <img src="assets/hero-livingstone.png" alt="Young women at Living Stone College holding piggy banks and Project EmpowerHER brochures after a financial literacy workshop" loading="eager">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TICKER ==================== -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Financial literacy</span><span class="dot">●</span><span>Economic empowerment</span><span class="dot">●</span><span>Tech skills</span><span class="dot">●</span><span>Mentorship</span><span class="dot">●</span><span>West Africa</span><span class="dot">●</span>
+    <span>Financial literacy</span><span class="dot">●</span><span>Economic empowerment</span><span class="dot">●</span><span>Tech skills</span><span class="dot">●</span><span>Mentorship</span><span class="dot">●</span><span>West Africa</span><span class="dot">●</span>
+  </div>
+</div>
+
+<!-- ==================== MISSION ==================== -->
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">Our mission</div>
+    <h2 class="h2">When young women understand <em>money,</em> they gain agency over their lives.</h2>
+    <p class="lede">Project EmpowerHER was founded in Abuja to close the gap between potential and opportunity for young women across West Africa. Financial knowledge is a form of power, and every young woman deserves access to it.</p>
+    <div class="mission-tags">
+      <span class="tag">SDG 5: Gender equality</span>
+      <span class="tag">SDG 1: No poverty</span>
+      <span class="tag">SDG 8: Decent work</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PILLARS ==================== -->
+<section class="subtle" id="pillars">
+  <div class="wrap">
+    <div class="eyebrow">What we do</div>
+    <h2 class="h2">Four pillars.<br><em>One mission.</em></h2>
+    <p class="lede">Behind every program is a young woman who showed up, did the work, and changed the trajectory of her life.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3 class="pillar-title">Financial literacy</h3>
+        <p class="pillar-body">Practical money skills built through real tools: piggy banks, savings trackers, and pamphlets designed for the lives young women actually live.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3 class="pillar-title">Economic empowerment</h3>
+        <p class="pillar-body">Entrepreneurship, small trade, and income-generating opportunities that build stability and dignity.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h3 class="pillar-title">Mentorship &amp; capacity</h3>
+        <p class="pillar-body">Guidance from women who feel like older sisters, not lecturers, building confidence and direction over time.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <h3 class="pillar-title">Tech &amp; career mentorship</h3>
+        <p class="pillar-body">Remote cohorts connecting young women across West Africa to careers in tech, design, and product.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STATS ==================== -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Our reach</div>
+    <h2 class="h2">Numbers that represent <em>real women.</em></h2>
+    <p class="lede">Behind every figure is a young woman who took the next step.</p>
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num">2,400<em>+</em></div>
+        <div class="stat-label">Young women reached across West Africa</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><em>6</em></div>
+        <div class="stat-label">Countries reached through remote cohorts</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">340<em>+</em></div>
+        <div class="stat-label">Businesses and savings cooperatives launched</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><em>47</em></div>
+        <div class="stat-label">Community women trained as facilitators</div>
+      </div>
+    </div>
+    <p class="stats-note">Hundreds of graduates report new saving habits, first bank accounts, and small businesses launched.</p>
+  </div>
+</section>
+
+<!-- ==================== PARTNERS ==================== -->
+<section class="subtle">
+  <div class="wrap">
+    <div class="eyebrow">Where we've worked</div>
+    <p class="partners-line">We've delivered workshops, mentorship sessions, and outreach in partnership with <strong>Jobberman,</strong> the <strong>Nigerian Law School (Port Harcourt),</strong> the <strong>University of Ibadan,</strong> and <strong>Living Stone College.</strong></p>
+  </div>
+</section>
+
+<!-- ==================== STORY ==================== -->
+<section id="story">
+  <div class="wrap">
+    <div class="eyebrow">The EmpowerHER story</div>
+    <h2 class="h2">Real workshops.<br>Real schools.<br><em>Real tools in real hands.</em></h2>
+    <p class="lede">From classrooms in Port Harcourt to community sessions across West Africa, our work shows up in moments: girls holding their first piggy banks, students reading our savings pamphlets, mentors meeting mentees.</p>
+    <div class="story-grid">
+      <div>
+        <div class="story-photo story-hero">
+          <img src="assets/hero-livingstone.png" alt="Group of secondary school girls holding piggy banks and Project EmpowerHER brochures at Living Stone College" loading="lazy">
+        </div>
+        <p class="caption">The cohort at our Living Stone College financial literacy workshop, piggy banks and brochures in hand, ready to start saving.</p>
+      </div>
+      <div class="story-sub">
+        <div>
+          <div class="story-photo story-side">
+            <img src="assets/story-workshop.png" alt="Students at Living Stone College reading Project EmpowerHER financial literacy pamphlets during a workshop" loading="lazy">
+          </div>
+          <p class="caption">Pamphlets in motion: students engaging with the materials during the workshop.</p>
+        </div>
+        <div>
+          <div class="story-photo story-side">
+            <img src="assets/story-mentorship.png" alt="Project EmpowerHER facilitators having a small-group mentorship conversation with students at Living Stone College" loading="lazy">
+          </div>
+          <p class="caption">Mentorship in action: facilitators speaking with students like older sisters.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brochure subsection -->
+    <div class="story-brochures">
+      <h3 class="story-subhead">The materials we put in their hands.</h3>
+      <div class="brochure-grid">
+        <div>
+          <div class="story-photo brochure-photo">
+            <img src="assets/brochure-cover.png" alt="The Project EmpowerHER brochure unfolded, showing a savings tracker with jar illustrations, a quote about saving habits, and the brochure cover" loading="lazy">
+          </div>
+          <p class="caption">Our financial literacy brochure: a savings tracker, motivating quotes, and the cover that lands the message.</p>
+        </div>
+        <div>
+          <div class="story-photo brochure-photo">
+            <img src="assets/brochure-interior.png" alt="The Project EmpowerHER brochure opened to its inner spread, showing the Bola and Feyi saving example and tips on what to do with saved money" loading="lazy">
+          </div>
+          <p class="caption">The inner spread: real-Naira examples, the Bola and Feyi savings story, and what to do with the money once you save.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== COMMUNITY ENGAGEMENT ==================== -->
+<section class="subtle" id="community">
+  <div class="wrap">
+    <div class="eyebrow">Community engagement &amp; collaborations</div>
+    <h2 class="h2">Beyond the classroom.</h2>
+    <p class="lede">Partnership events, advocacy moments, and community gatherings. From large workshops to peace-focused conversations, this is the work that connects our mission to broader audiences.</p>
+
+    <!-- Top row: large event highlights -->
+    <div class="community-top">
+      <div class="story-photo community-feature">
+        <img src="assets/event-conversation.png" alt="A Project EmpowerHER facilitator in conversation with an attendee during a partner event, gesturing while handing over materials" loading="lazy">
+      </div>
+      <div class="story-photo community-feature">
+        <img src="assets/event-crowd.png" alt="A large seated audience watching a presentation under a marquee at a Project EmpowerHER collaboration event" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Middle row: smaller event moments -->
+    <div class="community-grid">
+      <div class="story-photo community-tile">
+        <img src="assets/event-notes.png" alt="Young attendees taking notes during a community workshop" loading="lazy">
+      </div>
+      <div class="story-photo community-tile">
+        <img src="assets/event-attendees.png" alt="Young people smiling and engaged at a Project EmpowerHER community workshop" loading="lazy">
+      </div>
+      <div class="story-photo community-tile">
+        <img src="assets/event-listening.png" alt="An attentive audience listening during a Project EmpowerHER community session" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Peace advocacy sub-block -->
+    <div class="peace-block">
+      <h3 class="story-subhead">Peace advocacy.</h3>
+      <p class="peace-intro">Our team also shows up for broader conversations on peace and youth advocacy, because empowerment lives within healthy communities.</p>
+      <div class="peace-grid">
+        <div class="story-photo peace-photo">
+          <img src="assets/peace-1.png" alt="Two members of the Project EmpowerHER team holding phones displaying 'I Stand For Peace' messages" loading="lazy">
+        </div>
+        <div class="story-photo peace-photo">
+          <img src="assets/peace-2.png" alt="Three women holding phones displaying 'Peace' and 'I Stand For Peace' messages at an advocacy gathering" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section class="subtle">
+  <div class="wrap">
+    <div class="eyebrow">In their words</div>
+    <h2 class="h2">Voices from the work.</h2>
+    <div class="testimonials">
+      <div class="testimonial">
+        <div class="quote-mark">"</div>
+        <p class="quote-body">I didn't know saving small small could actually help. Since I got the piggy bank, I've started keeping part of my transport money instead of spending everything.</p>
+        <div class="quote-attr">Amara Eze</div>
+        <div class="quote-meta">SS2 Student, Living Stone College</div>
+      </div>
+      <div class="testimonial">
+        <div class="quote-mark">"</div>
+        <p class="quote-body">I liked that they spoke to us like older sisters and not lecturers. It made me feel comfortable asking questions.</p>
+        <div class="quote-attr">Favour Adeyemi</div>
+        <div class="quote-meta">Living Stone College</div>
+      </div>
+      <div class="testimonial">
+        <div class="quote-mark">"</div>
+        <p class="quote-body">After the workshop, I opened my first savings account with my mum. I actually want to learn more about business now.</p>
+        <div class="quote-attr">Chinonso Okafor</div>
+        <div class="quote-meta">Student Participant</div>
+      </div>
+      <div class="testimonial">
+        <div class="quote-mark">"</div>
+        <p class="quote-body">Before the fellowship, tech felt like something for 'geniuses.' Now I'm learning design and actually building projects myself.</p>
+        <div class="quote-attr">Anuoluwapo Ajayi</div>
+        <div class="quote-meta">Tech Fellowship Participant</div>
+      </div>
+      <div class="testimonial">
+        <div class="quote-mark">"</div>
+        <p class="quote-body">Having a mentor changed everything for me. It's easier to stay motivated when someone is checking in and guiding you.</p>
+        <div class="quote-attr">Praise Chukwu</div>
+        <div class="quote-meta">Mentee</div>
+      </div>
+      <div class="testimonial">
+        <div class="quote-mark">"</div>
+        <p class="quote-body">What stood out for me was how practical the session was. The girls were engaged from beginning to end.</p>
+        <div class="quote-attr">Aisha Bello</div>
+        <div class="quote-meta">School Staff Partner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOUNDER ==================== -->
+<section class="about-section">
+  <div class="wrap">
+    <div class="eyebrow">Meet the founder</div>
+    <div class="founder-grid">
+      <div class="founder-photo">
+        <img src="assets/gift-founder.png" alt="Gift Aiyedun, founder of Project EmpowerHER, wearing a pink Project EmpowerHER t-shirt and holding the SDG 5: Gender Equality sign" loading="lazy">
+      </div>
+      <div>
+        <h2 class="founder-name">Gift Aiyedun</h2>
+        <div class="founder-role">Founder</div>
+        <div class="founder-bio">
+          <p>Gift Aiyedun is a bilingual lawyer, editor, and policy writer focused on African development, women's economic inclusion, and international trade. She is the founder of Project EmpowerHER, a youth-led organisation committed to advancing financial literacy, mentorship, and economic empowerment for girls and young women across West Africa.</p>
+          <p>Born to a Nigerian father and a Ghanaian mother, Gift's work is shaped by a deep interest in bridging the gap between policy conversations and the everyday realities of underserved communities. Alongside her work with Project EmpowerHER, she founded The Gen Z Diplomat and has represented African women at the UN Commission on the Status of Women.</p>
+          <p>In 2025, she was selected for the Vital Voices Visionary Fellowship, recognising her among the Top 50 Women Changemakers Globally by Vital Voices Global Partnership and The Estée Lauder Companies. She is also a 2025 Peace Ambassador Fellow with the Institute for Economics &amp; Peace and served in 2024 as a Global Admissions Committee Member for Millennium Campus Network.</p>
+          <div class="pullquote">"She does this work because she was once the girl those policies were supposed to reach."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VALUES ==================== -->
+<section class="subtle">
+  <div class="wrap">
+    <div class="eyebrow">Our values</div>
+    <h2 class="h2">The principles we operate by.</h2>
+    <div class="values-list">
+      <div class="value">
+        <div class="value-num">01</div>
+        <h3 class="value-title">Practical over theoretical</h3>
+        <p class="value-body">Real tools, real budgets, real habit-formation techniques that create lasting change.</p>
+      </div>
+      <div class="value">
+        <div class="value-num">02</div>
+        <h3 class="value-title">Youth-led, always</h3>
+        <p class="value-body">Being led by young people makes us culturally relevant and trusted by the women we serve.</p>
+      </div>
+      <div class="value">
+        <div class="value-num">03</div>
+        <h3 class="value-title">Career-oriented impact</h3>
+        <p class="value-body">Every program is designed with market outcomes in mind, building skills that can be deployed and monetised.</p>
+      </div>
+      <div class="value">
+        <div class="value-num">04</div>
+        <h3 class="value-title">Integrated approach</h3>
+        <p class="value-body">Finance, tech, and mentorship are one integrated experience because real empowerment is multidimensional.</p>
+      </div>
+      <div class="value">
+        <div class="value-num">05</div>
+        <h3 class="value-title">Community first</h3>
+        <p class="value-body">We go to where the women are: grassroots, accessible, and designed for underserved communities first.</p>
+      </div>
+      <div class="value">
+        <div class="value-num">06</div>
+        <h3 class="value-title">Scalable vision</h3>
+        <p class="value-body">What starts in Abuja belongs to all of Africa. We build every program with continental scale in mind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="pink" id="contact">
+  <div class="wrap">
+    <div class="contact-inner">
+      <div class="eyebrow">Contact us</div>
+      <h2 class="contact-h2">Let's talk.</h2>
+      <a class="contact-email" href="mailto:projectempowerher.org@gmail.com">projectempowerher.org@gmail.com</a>
+      <p class="contact-sub">Whether you're a young woman ready to build your future, a professional who wants to mentor, a partner organisation, or someone who believes in this work, there is a place for you here.</p>
+      <div class="contact-buttons">
+        <a class="btn btn-light" href="mailto:projectempowerher.org@gmail.com?subject=I%20want%20to%20join%20a%20program">Join a program →</a>
+        <a class="btn btn-outline-light" href="mailto:projectempowerher.org@gmail.com?subject=I%20want%20to%20become%20a%20mentor">Become a mentor →</a>
+        <a class="btn btn-outline-light" href="mailto:projectempowerher.org@gmail.com?subject=Partnership%20inquiry">Partner with us →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-row">
+        <div class="footer-logo">
+          <img src="assets/logo-white.png" alt="Project EmpowerHER">
+        </div>
+        <span class="footer-brand-name">Project EmpowerHER</span>
+      </div>
+      <p class="footer-desc">A youth-led initiative equipping young African women with financial knowledge, digital skills, and mentorship to achieve economic independence.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <div class="footer-list">
+        <a href="mailto:projectempowerher.org@gmail.com">projectempowerher.org<br>@gmail.com</a>
+        <span>Abuja, Nigeria</span>
+      </div>
+    </div>
+    <div>
+      <h4>Navigate</h4>
+      <div class="footer-list">
+        <a href="#about">About</a>
+        <a href="#pillars">Programs</a>
+        <a href="#story">Story</a>
+        <a href="#contact">Get involved</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Project EmpowerHER. All rights reserved.</span>
+    <span>Established 2023</span>
+  </div>
+</footer>
+
+<script>
+  // === THEME TOGGLE ===
+  (function() {
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+
+    // Initial: respect saved preference, then system, then light
+    const saved = localStorage.getItem('eh-theme');
+    if (saved === 'dark' || saved === 'light') {
+      root.setAttribute('data-theme', saved);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      root.setAttribute('data-theme', 'dark');
+    }
+
+    toggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') || 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('eh-theme', next);
+    });
+  })();
+
+  // === ENTRANCE ANIMATIONS ===
+  (function() {
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    // Mark hero items for reveal
+    document.querySelectorAll('.hero .h1, .hero .hero-sub, .hero .hero-ctas, .hero .tagline, .hero .hero-photo, .hero .eyebrow')
+      .forEach(el => {
+        el.classList.add('reveal');
+        observer.observe(el);
+      });
+
+    // Also reveal section eyebrows + h2s
+    document.querySelectorAll('section .eyebrow, section .h2, section .lede').forEach(el => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+  })();
+</script>
+
+</body>
+</html>
